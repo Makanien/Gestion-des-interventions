@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Climat Elec — Interventions</title>
+<meta name="description" content="Fiches d'intervention Climat Elec — utilisable hors ligne" />
+<!-- SEC-12 : CSP. Scripts uniquement same-origin (aucun CDN, aucun inline script).
+     'unsafe-inline' sur style-src : l'app utilise des style="" inline (87 usages).
+     Hôtes Supabase LISTÉS (projets production + développement de config.js) et non
+     plus *.supabase.co : un script injecté ne pourrait pas exfiltrer vers un autre
+     projet Supabase. Si un projet change de domaine, mettre à jour ICI et dans
+     config.js (scripts/build-dist.sh vérifie la cohérence).
+     frame-ancestors, X-Content-Type-Options et Permissions-Policy ne fonctionnent
+     pas en <meta> : ils sont posés par dist/_headers (Netlify, cf. build-dist.sh). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://supabase.contabo.debarea.fr https://gegsynegpfacgwgwxivs.supabase.co https://savraokgxykcgpddzrib.supabase.co; connect-src 'self' data: blob: https://supabase.contabo.debarea.fr https://gegsynegpfacgwgwxivs.supabase.co https://savraokgxykcgpddzrib.supabase.co wss://supabase.contabo.debarea.fr wss://gegsynegpfacgwgwxivs.supabase.co wss://savraokgxykcgpddzrib.supabase.co; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#16303f" />
+
+<!-- iOS PWA -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Climat Elec" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+<link rel="shortcut icon" href="icons/favicon.ico" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <div class="empty-state" style="padding-top:80px;">
+    <div class="glyph">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s7 7.6 7 12a7 7 0 0 1-14 0c0-4.4 7-12 7-12z"/></svg>
+    </div>
+    <h3>Chargement…</h3>
+  </div>
+</div>
+
+<script src="utils.js"></script>
+<script src="errorlog.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="logo-data.js"></script>
+<script src="config.js"></script>
+<script src="vendor/supabase-js.min.js"></script>
+<script src="idb.js"></script>
+<script src="supabase.js"></script>
+<script src="sync.js"></script>
+<script src="sync-persist.js"></script>
+<script src="signature.js"></script>
+<script src="pdf.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/statuts.js"></script>
+<script src="js/modeles-entretien.js"></script>
+<script src="js/state.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/views-home.js"></script>
+<script src="js/views-appel-rdv.js"></script>
+<script src="js/views-wizard.js"></script>
+<script src="js/presence.js"></script>
+<script src="js/views-detail.js"></script>
+<script src="js/views-stats.js"></script>
+<script src="js/views-contrat.js"></script>
+<script src="js/nav-events.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/views-compte.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
