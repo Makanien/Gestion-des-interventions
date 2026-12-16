@@ -76,7 +76,7 @@ const NETWORK_TIMEOUT_MS = 3000;
 const PRECACHED = new Set(ASSETS.map((a) => new URL(a, self.location).pathname));
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(ASSETS.map((a) => new Request(a, { cache: "reload" })))));
 });
 
 self.addEventListener("activate", (event) => {
